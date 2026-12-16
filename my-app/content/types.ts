@@ -1,4 +1,4 @@
-type Projeto = {
+export type Projeto = {
   h2: string;
   titulo: string;
   ano: string;

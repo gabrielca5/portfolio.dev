@@ -1,5 +1,9 @@
 import { Abertura } from "@/components/Abertura";
 import { Cabecalho } from "@/components/Cabecalho";
+import { FiguraDelivery } from "@/components/FiguraDelivery";
+import { FiguraGE } from "@/components/FiguraGE";
+import { FiguraPesquisa } from "@/components/FiguraPesquisa";
+import { Projeto } from "@/components/Projeto";
 import { en } from "@/content/en";
 import { pt } from "@/content/pt";
 
@@ -11,6 +15,15 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
       <Cabecalho c={c} />
       <main id="conteudo" className="px-margem">
         <Abertura c={c} />
+        <Projeto id="projetos" p={c.pesquisa}>
+          <FiguraPesquisa p={c.pesquisa} />
+        </Projeto>
+        <Projeto p={c.ge} invertido>
+          <FiguraGE ge={c.ge} />
+        </Projeto>
+        <Projeto p={c.delivery} link={c.delivery.link}>
+          <FiguraDelivery etapas={c.delivery.etapas} />
+        </Projeto>
       </main>
     </>
   );

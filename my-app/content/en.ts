@@ -42,7 +42,7 @@ export const en: Content = {
     legenda: { pronto: "Done", andamento: "In progress" },
   },
   ge: {
-    h2: "With GE, I trained a 16 MB mammogram classifier.",
+    h2: "In an Insper sprint with GE, I trained a 16 MB mammogram classifier.",
     titulo: "Breast density",
     ano: "2026",
     textos: [

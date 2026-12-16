@@ -37,6 +37,16 @@
   --font-sans: var(--font-schibsted), system-ui, sans-serif;
 }
 
+@utility corte {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--spacing-corte)) 0,
+    100% var(--spacing-corte),
+    100% 100%,
+    0 100%
+  );
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

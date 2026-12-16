@@ -42,7 +42,7 @@ export const pt: Content = {
     legenda: { pronto: "Pronto", andamento: "Em andamento" },
   },
   ge: {
-    h2: "Com a GE, treinei um classificador de mamografias de 16 MB.",
+    h2: "Numa sprint do Insper com a GE, treinei um classificador de mamografias de 16 MB.",
     titulo: "Densidade mamária",
     ano: "2026",
     textos: [
