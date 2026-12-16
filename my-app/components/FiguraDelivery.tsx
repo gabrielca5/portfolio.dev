@@ -1,42 +1,65 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import type { Content } from "@/content/types";
+import { movimentoReduzido, useEmCena } from "./EmCena";
 
+const INTERVALO = 1300;
+
+/** O pedido avança sozinho uma vez. Tocar em uma etapa assume o controle. */
 export function FiguraDelivery({
   etapas,
+  entregador,
 }: {
   etapas: Content["delivery"]["etapas"];
+  entregador: ReactNode;
 }) {
+  const [ref, emCena] = useEmCena<HTMLDivElement>();
   const [atual, setAtual] = useState(0);
+  const [manual, setManual] = useState(false);
+  const ultima = etapas.length - 1;
+
+  useEffect(() => {
+    if (!emCena || manual || atual === ultima || movimentoReduzido()) return;
+    const avanco = setTimeout(() => setAtual(atual + 1), INTERVALO);
+    return () => clearTimeout(avanco);
+  }, [emCena, manual, atual, ultima]);
+
   return (
-    <div className="flex min-h-[min(74vw,480px)] flex-col justify-between gap-[18px] bg-prancha p-[clamp(18px,2.6vw,38px)] largo:aspect-[8/5] largo:min-h-auto">
-      <ol className="grid gap-[2px]">
-        {etapas.map((etapa, i) => (
-          <li key={etapa.titulo}>
-            <button
-              type="button"
-              aria-current={i === atual ? "step" : undefined}
-              onClick={() => setAtual(i)}
-              className="block w-full cursor-pointer py-2 text-left text-[clamp(1.2rem,2.9vw,2.6rem)] leading-[1.16] font-medium tracking-[-0.03em] text-inativo aria-[current=step]:text-tinta largo:py-[3px]"
-            >
-              {etapa.titulo}
-            </button>
-          </li>
-        ))}
-      </ol>
+    <div ref={ref}>
+      <div className="relative" style={{ "--etapa": atual } as CSSProperties}>
+        <div className="percurso">
+          <div key={atual} className="moto">
+            {entregador}
+          </div>
+        </div>
+        <ol className="passos">
+          {etapas.map((etapa, i) => (
+            <li key={etapa.titulo} className={i < atual ? "feito" : undefined}>
+              <button
+                type="button"
+                aria-current={i === atual ? "step" : undefined}
+                onClick={() => {
+                  setManual(true);
+                  setAtual(i);
+                }}
+              >
+                {etapa.titulo}
+              </button>
+            </li>
+          ))}
+        </ol>
+      </div>
       <div
-        aria-live="polite"
-        className="grid min-h-[7.2em] grid-cols-[18px_1fr] min-[360px]:min-h-[5.6em] gap-3 border-t border-linha pt-3.5"
+        aria-live={manual ? "polite" : "off"}
+        className="mt-3.5 flex min-h-[calc(4.05em+40px)] items-center bg-tinta px-[22px] py-5 text-[clamp(1.1rem,1.6vw,1.3rem)] leading-[1.35] text-papel largo:min-h-[calc(2.7em+40px)]"
       >
-        <span
-          aria-hidden="true"
-          className="mt-1 size-[18px] bg-verde [clip-path:polygon(0_0,60%_0,100%_40%,100%_100%,0_100%)]"
-        />
-        <p>{etapas[atual].texto}</p>
+        <p key={atual} className="explicacao">
+          {etapas[atual].texto}
+        </p>
       </div>
       <noscript>
-        <ol className="grid gap-2 border-t border-linha pt-3.5">
+        <ol className="mt-5 grid gap-2">
           {etapas.map((etapa) => (
             <li key={etapa.titulo}>
               <strong>{etapa.titulo}.</strong> {etapa.texto}

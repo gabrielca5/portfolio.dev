@@ -10,8 +10,8 @@ export function generateStaticParams() {
   return [{ lang: "pt" }, { lang: "en" }];
 }
 
-// next/og não lê as variáveis do CSS: estes valores repetem --color-prancha, --color-verde e --color-tinta de globals.css.
-const cores = { prancha: "#ffffff", verde: "#00b884", tinta: "#0e0e0c" };
+// next/og não lê as variáveis do CSS: estes valores repetem --color-verde e --color-tinta de globals.css.
+const cores = { verde: "#00b884", tinta: "#0e0e0c" };
 
 async function fonte() {
   // Sem user-agent, o Google Fonts entrega TTF, que o next/og aceita (woff2 não).
@@ -35,35 +35,23 @@ export default async function Image({
       <div
         style={{
           display: "flex",
+          flexDirection: "column",
+          justifyContent: "space-between",
           width: "100%",
           height: "100%",
-          position: "relative",
-          overflow: "hidden",
-          background: cores.prancha,
+          background: cores.verde,
           color: cores.tinta,
           padding: 72,
         }}
       >
+        <Logo width={104} height={104} />
         <div
           style={{
             display: "flex",
-            position: "absolute",
-            right: -100,
-            top: -80,
-            width: 690,
-            height: 790,
-            color: cores.verde,
-          }}
-        >
-          <Logo width={690} height={790} />
-        </div>
-        <div
-          style={{
-            display: "flex",
-            maxWidth: 760,
-            fontSize: 104,
-            lineHeight: 0.98,
-            letterSpacing: "-0.045em",
+            maxWidth: 1056,
+            fontSize: 96,
+            lineHeight: 1.02,
+            letterSpacing: "-0.04em",
             fontFamily: "Schibsted Grotesk",
           }}
         >

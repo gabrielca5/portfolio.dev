@@ -1,30 +1,70 @@
 import type { Content } from "@/content/types";
+import { EmCena } from "./EmCena";
 
-// Lados 380 e 107,5: razão √(200/16) ≈ 3,5, então a área é proporcional ao tamanho do modelo.
+// Lados 330 e 93,3: razão √(200/16) ≈ 3,5, então a área é proporcional ao tamanho do modelo.
 export function FiguraGE({ ge }: { ge: Content["ge"] }) {
   return (
-    <div className="aspect-[8/7] bg-prancha largo:aspect-[8/5]">
+    <EmCena className="overflow-hidden">
       <svg
-        viewBox="0 0 800 500"
+        viewBox="0 0 640 330"
         role="img"
         aria-label={ge.descricao}
-        className="block size-full fill-tinta [&_.k]:text-[36px] largo:[&_.k]:text-[22px] [&_.t]:text-[76px] largo:[&_.t]:text-[64px]"
+        className="robo [&_.kappa]:text-[25px] [&_.tamanho]:text-[56px] [&_.tamanho]:font-medium [&_.tamanho]:tracking-[-1.6px]"
       >
-        <path d="M40 60H376L420 104V440H40Z" className="fill-fundo" />
-        <path d="M470 332.5H565L577.5 345V440H470Z" className="fill-verde" />
-        <text className="t" x="62" y="132" letterSpacing="-1.6" fontWeight="500">
-          {ge.grande.tamanho}
-        </text>
-        <text className="k" x="64" y="176">
-          {ge.grande.kappa}
-        </text>
-        <text className="t" x="470" y="262" letterSpacing="-1.6" fontWeight="500">
-          {ge.pequeno.tamanho}
-        </text>
-        <text className="k" x="472" y="306">
-          {ge.pequeno.kappa}
-        </text>
+        <path d="M0 0H286L330 44V330H0Z" className="fill-tinta" />
+        <g className="cansado">
+          <path
+            fill="none"
+            stroke="var(--color-papel)"
+            strokeWidth="7"
+            d="M62 78H118M172 78H228"
+          />
+          <path
+            className="claro"
+            d="M66 82H114A24 24 0 0 1 66 82ZM176 82H224A24 24 0 0 1 176 82Z"
+          />
+          <path
+            className="corpo"
+            d="M82 82H104A11 11 0 0 1 82 82ZM192 82H214A11 11 0 0 1 192 82Z"
+          />
+          <path
+            fill="none"
+            stroke="var(--color-papel)"
+            strokeWidth="7"
+            d="M122 138Q145 124 168 138"
+          />
+        </g>
+        <path className="claro suor" d="M268 70L278 90A11 11 0 1 1 258 90Z" />
+        <g className="ge-menor">
+          <path d="M362 236.7H443L455.3 249V330H362Z" className="destaque" />
+          <path
+            fill="none"
+            stroke="var(--color-tinta)"
+            strokeWidth="6"
+            d="M376 276Q385 262 394 276M416 276Q425 262 434 276"
+          />
+          <path
+            className="corpo"
+            d="M382 290H428Q426 312 405 312Q384 312 382 290Z"
+          />
+        </g>
+        <g className="fill-papel">
+          <text className="tamanho" x="24" y="250">
+            {ge.grande.tamanho}
+          </text>
+          <text className="kappa" x="26" y="296">
+            {ge.grande.kappa}
+          </text>
+        </g>
+        <g className="ge-rotulo fill-tinta">
+          <text className="tamanho" x="360" y="160">
+            {ge.pequeno.tamanho}
+          </text>
+          <text className="kappa" x="362" y="204">
+            {ge.pequeno.kappa}
+          </text>
+        </g>
       </svg>
-    </div>
+    </EmCena>
   );
 }

@@ -3,8 +3,10 @@ import { Cabecalho } from "@/components/Cabecalho";
 import { FiguraDelivery } from "@/components/FiguraDelivery";
 import { FiguraGE } from "@/components/FiguraGE";
 import { FiguraPesquisa } from "@/components/FiguraPesquisa";
-import { ListaTrabalhos } from "@/components/ListaTrabalhos";
+import { FiguraVivo } from "@/components/FiguraVivo";
+import { OutrosTrabalhos } from "@/components/OutrosTrabalhos";
 import { Projeto } from "@/components/Projeto";
+import { Entregador } from "@/components/Robos";
 import { Rodape } from "@/components/Rodape";
 import { en } from "@/content/en";
 import { pt } from "@/content/pt";
@@ -27,18 +29,21 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(pessoa) }}
       />
       <Cabecalho c={c} />
-      <main id="conteudo" className="px-margem">
-        <Abertura c={c} />
-        <Projeto id="projetos" p={c.pesquisa}>
-          <FiguraPesquisa p={c.pesquisa} />
+      <main id="conteudo" className="faixa">
+        <Abertura abertura={c.abertura} />
+        <Projeto id="projetos" p={c.vivo}>
+          <FiguraVivo figura={c.vivo.figura} />
         </Projeto>
-        <Projeto p={c.ge} invertido>
+        <Projeto p={c.pesquisa}>
+          <FiguraPesquisa pesquisa={c.pesquisa} />
+        </Projeto>
+        <Projeto p={c.ge}>
           <FiguraGE ge={c.ge} />
         </Projeto>
         <Projeto p={c.delivery} link={c.delivery.link}>
-          <FiguraDelivery etapas={c.delivery.etapas} />
+          <FiguraDelivery etapas={c.delivery.etapas} entregador={<Entregador />} />
         </Projeto>
-        <ListaTrabalhos outros={c.outros} />
+        <OutrosTrabalhos outros={c.outros} />
       </main>
       <Rodape c={c} />
     </>

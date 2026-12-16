@@ -3,11 +3,12 @@ import type { Content } from "./types";
 export const pt: Content = {
   lang: "pt-BR",
   meta: {
-    title: "Gabriel Aguiar: IA explicável, dados e backend",
+    title: "Gabriel Aguiar: agentes, dados e backend",
     description:
-      "Estudante de Ciência da Computação no Insper. Pesquisa risco renal com dados do ELSA-Brasil e procura estágio remoto ou híbrido para 2027.",
+      "Estudante de Ciência da Computação no Insper. Prototipou agentes de IA na Vivo, pesquisa IA explicável e procura estágio em 2027.",
   },
   cabecalho: {
+    nome: "Gabriel Aguiar",
     logo: "Gabriel Aguiar, início",
     pular: "Pular para o conteúdo",
     nav: "Principal",
@@ -19,37 +20,50 @@ export const pt: Content = {
   },
   curriculoHref: "/resumes/gabriel-aguiar-curriculo.pdf",
   abertura: {
-    h1: "Gabriel Aguiar pesquisa IA explicável no Insper.",
-    apoio:
-      "Curso Ciência da Computação, com formatura em 2028. Procuro estágio remoto ou híbrido para 2027, em dados, IA ou backend.",
+    h1: "Gabriel Aguiar trabalha com agentes, dados e backend.",
+    texto:
+      "Curso Ciência da Computação no Insper e pesquiso IA explicável para detectar risco renal. Nas férias de 2026, prototipei agentes de IA na Vivo.",
+    procura: "Procuro estágio em 2027. Me formo em 2028.",
+  },
+  vivo: {
+    h2: "Na Vivo, prototipei agentes que avaliam demandas de um comitê interno.",
+    texto:
+      "O fluxo era quase todo manual, da triagem aos requisitos. Fiz dois protótipos: um orquestrador com cinco agentes especializados e um agente RAG que consulta a documentação técnica.",
+    detalhe: "Estágio de férias, 2026. Python, RAG, Streamlit, Azure",
+    figura: {
+      orquestrador: "Orquestrador",
+      agentes: "5 agentes especializados",
+      rag: "Agente RAG, que responde com a documentação técnica",
+      recomecar: "Começar de novo",
+      chamar: {
+        curioso: "Chamar o agente curioso",
+        rabugento: "Chamar o agente rabugento",
+        animado: "Chamar o agente animado",
+        sonolento: "Chamar o agente sonolento",
+        ansioso: "Chamar o agente ansioso",
+      },
+    },
   },
   pesquisa: {
-    h2: "Desde setembro de 2026, pesquiso risco renal em diabéticos.",
-    titulo: "Risco renal explicável",
-    ano: "desde 2026",
-    textos: [
-      "Iniciação tecnológica com bolsa PIBITI. O alvo é a microalbuminúria, sinal precoce de doença renal, em dados do ELSA-Brasil. SHAP e LIME indicam quais marcadores pesaram em cada previsão.",
-      "O pipeline lê os dicionários de dados, valida o esquema com pandera e roda na onda 1 do estudo.",
-    ],
-    detalhe: "Insper e USP. Python, pandera, SHAP, LIME",
+    h2: "Pesquiso como prever risco renal em diabéticos e explicar cada resultado em texto.",
+    texto:
+      "Modelos ensemble estimam a microalbuminúria, sinal precoce de doença renal, com dados do ELSA-Brasil. SHAP e LIME mostram quais marcadores pesaram na previsão, e um LLM transforma essa explicação em relatório clínico. Estou nessa última etapa.",
+    detalhe:
+      "Insper e USP, bolsa PIBITI, desde 2026. Python, pandera, SHAP, LIME, LLM",
     etapas: [
-      { texto: "Dicionário de dados", pronto: true },
-      { texto: "Validação de esquema", pronto: true },
+      { texto: "Dados do ELSA-Brasil", pronto: true },
       { texto: "Recorte de diabéticos", pronto: true },
-      { texto: "Modelos ensemble", pronto: false },
-      { texto: "Explicação com SHAP e LIME", pronto: false },
+      { texto: "Modelos ensemble", pronto: true },
+      { texto: "SHAP e LIME", pronto: true },
+      { texto: "Relatório com LLM", pronto: false },
     ],
     legenda: { pronto: "Pronto", andamento: "Em andamento" },
   },
   ge: {
-    h2: "Numa sprint do Insper com a GE, treinei um classificador de mamografias de 16 MB.",
-    titulo: "Densidade mamária",
-    ano: "2026",
-    textos: [
-      "Sprint do Insper com a GE. Usei transfer learning em uma EfficientNet-B0 para classificar densidade mamária em mamografias.",
-      "O meu modelo tem cerca de um doze avos do tamanho de outro da equipe e fica 0,035 abaixo em kappa quadrático.",
-    ],
-    detalhe: "Python, EfficientNet-B0, DVC",
+    h2: "Numa sprint com a GE, treinei um classificador de mamografias de 16 MB.",
+    texto:
+      "É uma EfficientNet-B0 que classifica densidade mamária. Tem cerca de um doze avos do tamanho de outro modelo da equipe e fica 0,035 abaixo em kappa quadrático.",
+    detalhe: "Sprint do Insper, 2026. Python, EfficientNet-B0, DVC",
     descricao:
       "Comparação de tamanho entre dois modelos. O de Gabriel tem cerca de 16 MB e kappa 0,80. O outro modelo da equipe tem cerca de 200 MB e kappa 0,835.",
     grande: { tamanho: "~200 MB", kappa: "kappa 0,835" },
@@ -57,13 +71,9 @@ export const pt: Content = {
   },
   delivery: {
     h2: "Em equipe, fiz um app de delivery com quatro serviços de back-end.",
-    titulo: "Plataforma de delivery",
-    ano: "2026",
-    textos: [
-      "Os serviços se comunicam por HTTP e RabbitMQ. Fui o principal contribuidor do serviço de pedidos e lojas.",
-      "O build falha se a cobertura de testes ficar abaixo de 80%. O deploy na EC2 é automático.",
-    ],
-    detalhe: "Java, Spring Boot, PostgreSQL, RabbitMQ, Docker.",
+    texto:
+      "Fui o principal contribuidor do serviço de pedidos e lojas. Os serviços conversam por HTTP e RabbitMQ, e o build falha se a cobertura de testes cair abaixo de 80%.",
+    detalhe: "2026. Java, Spring Boot, PostgreSQL, RabbitMQ, Docker",
     link: {
       texto: "Ver código no GitHub",
       href: "https://github.com/Projeto-de-Software-Delivery",
@@ -95,38 +105,41 @@ export const pt: Content = {
   },
   outros: {
     h2: "Outros trabalhos",
-    itens: [
+    rotuloCliente: "Cliente",
+    clientes: [
       {
-        titulo: "Agentes de IA na Vivo",
-        texto:
-          "Estágio de férias. Prototipei dois fluxos de agentes para avaliar demandas de um comitê interno: um orquestrador de 5 agentes e um agente RAG.",
-        detalhe: "2026. Python, RAG, Streamlit, Azure",
-      },
-      {
+        cliente: "SASF Chico Mendes",
         titulo: "Prontuário digital para 1.013 famílias",
         texto:
-          "Backend e CI/CD de uma plataforma com transcrição de áudio para o SASF Chico Mendes, em Heliópolis.",
+          "Backend e CI/CD de uma plataforma com transcrição de áudio para a assistência social em Heliópolis.",
         detalhe: "2026. Spring Boot, FastAPI, Next.js, AWS",
       },
       {
+        cliente: "Confederação Nacional de Saúde",
         titulo: "Dados de mais de 4.000 hospitais",
-        texto:
-          "Tratamento e integração de microdados mensais para um dashboard da Confederação Nacional de Saúde.",
+        texto: "Tratamento e integração de microdados mensais para um dashboard.",
         detalhe: "2025. Python, MySQL, React",
+      },
+    ],
+    itens: [
+      {
+        titulo: "Leitor de faturas bancárias",
+        texto:
+          "Protótipo de faculdade, hoje parado. Extrai os dados de faturas em PDF de vários bancos e junta tudo em um único painel.",
+        detalhe: "Python, LangChain, Flask",
       },
       {
         titulo: "Compilador de Go para x86",
         texto:
-          "Escrito em Go, lê um subconjunto da linguagem e gera assembly NASM. Nota 10 no projeto",
+          "Escrito em Go, lê um subconjunto da linguagem e gera assembly NASM. Nota 10 no projeto.",
         detalhe: "2026. Go, NASM",
       },
     ],
   },
   rodape: {
-    h2: "Contato",
-    email: "gabrielca5@al.insper.edu.br",
+    email: "gabrielaguiar01@gmail.com",
     nav: "Links e currículo",
-    curriculo: "Baixar currículo em PDF",
+    curriculo: "Currículo em PDF",
     links: [
       { texto: "GitHub", href: "https://github.com/gabrielca5" },
       { texto: "LinkedIn", href: "https://linkedin.com/in/gabrielaguiar" },

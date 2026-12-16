@@ -1,14 +1,13 @@
 import type { Content } from "@/content/types";
-import { Logo } from "./Logo";
 
-export function Abertura({ c }: { c: Content }) {
+export function Abertura({ abertura }: { abertura: Content["abertura"] }) {
   return (
-    <div className="relative flex flex-col gap-5 overflow-hidden bg-prancha p-[clamp(20px,3.4vw,52px)] pb-[min(96vw,580px)] largo:min-h-[min(78svh,760px)] largo:justify-between largo:gap-12 largo:pb-[clamp(20px,3.4vw,52px)]">
-      <Logo className="absolute right-[max(-15%,-84px)] bottom-[max(-17vw,-90px)] w-[min(96%,560px)] text-verde largo:top-[-12%] largo:right-[-9%] largo:bottom-auto largo:h-[124%] largo:w-auto" />
-      <h1 className="relative max-w-[11ch] text-h1">{c.abertura.h1}</h1>
-      <p className="relative max-w-[30ch] text-[clamp(1.0625rem,1.5vw,1.3rem)] leading-[1.4] largo:max-w-[34ch]">
-        {c.abertura.apoio}
-      </p>
+    <div className="abertura corte grid gap-[clamp(24px,3.6vw,48px)] bg-verde px-[clamp(20px,4vw,56px)] pt-[clamp(28px,4.6vw,64px)] pb-[clamp(24px,3.4vw,44px)]">
+      <h1 className="max-w-[17ch] text-h1">{abertura.h1}</h1>
+      <div className="grid items-end gap-x-12 gap-y-5 text-[clamp(1.0625rem,1.5vw,1.25rem)] leading-[1.42] largo:grid-cols-[1.25fr_1fr]">
+        <p className="max-w-[46ch]">{abertura.texto}</p>
+        <p className="max-w-[46ch] font-bold">{abertura.procura}</p>
+      </div>
     </div>
   );
 }
