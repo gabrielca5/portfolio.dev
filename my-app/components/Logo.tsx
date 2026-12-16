@@ -1,10 +1,10 @@
-export function Logo({ className }: { className: string }) {
+export function Logo(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 358 410"
       fill="currentColor"
       aria-hidden="true"
-      className={className}
+      {...props}
     >
       <path d="M340.708 28.0001H280L265 42.5001L243.5 63.5001L226.5 80.0001H239H258.5H287.238L340.708 28.0001Z" />
       <path d="M4 28.0001H254L217 63.5001L200 80.0001L56 80.5001V221L4 271.5V28.0001Z" />

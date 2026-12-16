@@ -27,7 +27,7 @@ export function FiguraDelivery({
       </ol>
       <div
         aria-live="polite"
-        className="grid min-h-[5.6em] grid-cols-[18px_1fr] gap-3 border-t border-linha pt-3.5"
+        className="grid min-h-[7.2em] grid-cols-[18px_1fr] min-[360px]:min-h-[5.6em] gap-3 border-t border-linha pt-3.5"
       >
         <span
           aria-hidden="true"

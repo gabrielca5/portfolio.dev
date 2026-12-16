@@ -117,7 +117,7 @@ export const pt: Content = {
       {
         titulo: "Compilador de Go para x86",
         texto:
-          "Escrito em Go, lê um subconjunto da linguagem e gera assembly NASM. Nota 10 na disciplina.",
+          "Escrito em Go, lê um subconjunto da linguagem e gera assembly NASM. Nota 10 no projeto",
         detalhe: "2026. Go, NASM",
       },
     ],
