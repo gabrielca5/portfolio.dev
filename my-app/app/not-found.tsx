@@ -18,7 +18,9 @@ export default function NotFound() {
           />
         </div>
         <div className="flex max-w-md flex-1 flex-col items-start gap-6 text-left lg:items-end lg:text-right">
-          <p className="text-xs uppercase tracking-[0.5em] text-slate-400/80">Erro 404</p>
+          <p className="text-xs uppercase tracking-[0.5em] text-slate-400/80">
+            Erro 404
+          </p>
           <h1 className="text-4xl font-semibold text-white sm:text-5xl">
             Rota não encontrada
           </h1>
