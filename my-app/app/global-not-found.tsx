@@ -4,6 +4,8 @@ import { pt } from "@/content/pt";
 import { fonte } from "./fonte";
 import "./globals.css";
 
+export const metadata = { title: pt.naoEncontrada.h1 };
+
 export default function GlobalNotFound() {
   return (
     <html lang={pt.lang} className={fonte.variable}>

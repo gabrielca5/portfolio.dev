@@ -12,8 +12,20 @@ import { pt } from "@/content/pt";
 export default async function Page({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   const c = lang === "en" ? en : pt;
+  const pessoa = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Gabriel Aguiar",
+    url: "https://gaguiar.dev",
+    sameAs: c.rodape.links.map((link) => link.href),
+    affiliation: { "@type": "CollegeOrUniversity", name: "Insper" },
+  };
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pessoa) }}
+      />
       <Cabecalho c={c} />
       <main id="conteudo" className="px-margem">
         <Abertura c={c} />

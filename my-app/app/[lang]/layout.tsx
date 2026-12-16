@@ -15,7 +15,23 @@ export async function generateMetadata({
 }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   const c = lang === "en" ? en : pt;
-  return { title: c.meta.title, description: c.meta.description };
+  const url = lang === "en" ? "/en" : "/";
+  return {
+    metadataBase: new URL("https://gaguiar.dev"),
+    title: c.meta.title,
+    description: c.meta.description,
+    alternates: {
+      canonical: url,
+      languages: { "pt-BR": "/", en: "/en", "x-default": "/" },
+    },
+    openGraph: {
+      title: c.meta.title,
+      description: c.meta.description,
+      url,
+      locale: lang === "en" ? "en_US" : "pt_BR",
+      type: "website",
+    },
+  };
 }
 
 export default async function Layout({
