@@ -1,8 +1,13 @@
 export type Projeto = {
   h2: string;
+  texto: string;
+  detalhe: string;
+};
+
+type Cliente = {
+  cliente: string;
   titulo: string;
-  ano: string;
-  textos: [string, string];
+  texto: string;
   detalhe: string;
 };
 
@@ -10,6 +15,7 @@ export type Content = {
   lang: "pt-BR" | "en";
   meta: { title: string; description: string };
   cabecalho: {
+    nome: string;
     logo: string;
     pular: string;
     nav: string;
@@ -20,7 +26,19 @@ export type Content = {
     idiomaHref: string;
   };
   curriculoHref: string;
-  abertura: { h1: string; apoio: string };
+  abertura: { h1: string; texto: string; procura: string };
+  vivo: Projeto & {
+    figura: {
+      orquestrador: string;
+      agentes: string;
+      rag: string;
+      recomecar: string;
+      chamar: Record<
+        "curioso" | "rabugento" | "animado" | "sonolento" | "ansioso",
+        string
+      >;
+    };
+  };
   pesquisa: Projeto & {
     etapas: { texto: string; pronto: boolean }[];
     legenda: { pronto: string; andamento: string };
@@ -36,10 +54,11 @@ export type Content = {
   };
   outros: {
     h2: string;
+    rotuloCliente: string;
+    clientes: [Cliente, Cliente];
     itens: { titulo: string; texto: string; detalhe: string }[];
   };
   rodape: {
-    h2: string;
     email: string;
     nav: string;
     curriculo: string;

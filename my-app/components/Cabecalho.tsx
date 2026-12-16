@@ -5,19 +5,20 @@ import { Logo } from "./Logo";
 export function Cabecalho({ c }: { c: Content }) {
   const { cabecalho } = c;
   return (
-    <header className="flex items-center gap-[clamp(14px,2vw,28px)] px-margem py-5">
+    <header className="faixa flex items-center gap-[clamp(14px,2vw,28px)] py-3.5">
       <a
         href="#conteudo"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-margem focus:bg-prancha focus:px-3 focus:py-2"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-margem focus:z-10 focus:bg-papel focus:px-3 focus:py-2"
       >
         {cabecalho.pular}
       </a>
       <Link
         href={c.lang === "en" ? "/en" : "/"}
         aria-label={cabecalho.logo}
-        className="mr-auto flex min-h-11 items-center"
+        className="mr-auto flex min-h-11 items-center gap-3 font-medium no-underline"
       >
-        <Logo className="w-[34px]" />
+        <Logo className="size-8" />
+        <span className="hidden largo:inline">{cabecalho.nome}</span>
       </Link>
       <nav aria-label={cabecalho.nav} className="flex gap-[clamp(14px,2vw,28px)]">
         <a href="#projetos" className="inline-flex min-h-11 items-center">

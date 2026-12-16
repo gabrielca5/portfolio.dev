@@ -1,0 +1,221 @@
+/* Figuras dos projetos, no estado final. O movimento fica em movimento.css. */
+@layer components {
+  .robo {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .robo .corpo {
+    fill: var(--color-tinta);
+  }
+  .robo .claro {
+    fill: var(--color-papel);
+  }
+  .robo .destaque {
+    fill: var(--color-verde);
+  }
+  .sonolento .cab {
+    transform: rotate(-9deg);
+    transform-origin: 56px 106px;
+  }
+
+  /* Vivo */
+  .palco {
+    display: grid;
+    grid-template-columns: clamp(128px, 32%, 190px) 1fr;
+    column-gap: 20px;
+    align-items: end;
+    padding-top: 16px;
+    background: var(--color-tinta);
+    color: var(--color-papel);
+    clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%);
+  }
+  .luzes {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: 12px;
+  }
+  .luzes .acesa {
+    background: var(--color-papel);
+  }
+  .turma {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    align-items: end;
+    overflow: hidden;
+    padding: 14px clamp(4px, 1vw, 12px) 0;
+    background: var(--color-verde);
+  }
+  .regencia button:focus-visible {
+    outline: 3px solid var(--color-papel);
+    outline-offset: -3px;
+  }
+
+  /* Pesquisa */
+  .etapas {
+    display: grid;
+    gap: 6px;
+  }
+  .etapas li {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    column-gap: 14px;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .etapas li::before {
+    content: "";
+    grid-row: 1 / 3;
+    height: 44px;
+    background: var(--color-verde);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), 50% 100%, 0 calc(100% - 10px));
+  }
+  .etapas .andamento::before {
+    /* 12.73px = 9px de passo a 45 graus, para as listras emendarem */
+    background: repeating-linear-gradient(
+        135deg,
+        var(--color-tinta) 0 3px,
+        transparent 3px 9px
+      )
+      0 0 / 12.73px 12.73px;
+  }
+  .etapas .nome {
+    align-self: end;
+  }
+  .etapas .estado {
+    align-self: start;
+    font-size: 0.9375rem;
+    font-weight: 400;
+    color: var(--color-apoio);
+  }
+
+  /* Delivery: o entregador para em cima da etapa atual (ao lado dela, no celular) */
+  .percurso {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 20%;
+    pointer-events: none;
+    transform: translateY(calc(var(--etapa) * 100%));
+  }
+  .percurso .moto {
+    width: 56px;
+  }
+  .passos {
+    display: grid;
+  }
+  .passos button {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    width: 100%;
+    min-height: 46px;
+    padding: 11px 0 11px 40px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-apoio);
+  }
+  .passos button::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    left: 10px;
+    width: 4px;
+    height: 100%;
+    background: var(--color-linha);
+  }
+  .passos li:last-child button::before {
+    display: none;
+  }
+  .passos button::after {
+    content: "";
+    position: absolute;
+    top: 11px;
+    left: 0;
+    width: 24px;
+    height: 24px;
+    border: 3px solid var(--color-futuro);
+    background: var(--color-papel);
+  }
+  .passos .feito button,
+  .passos button[aria-current="step"] {
+    color: var(--color-tinta);
+  }
+  .passos .feito button::before {
+    background: var(--color-tinta);
+  }
+  .passos .feito button::after {
+    border-color: var(--color-tinta);
+    background: var(--color-tinta);
+  }
+  .passos button[aria-current="step"]::after {
+    border-color: var(--color-tinta);
+    background: var(--color-verde);
+  }
+
+  @media (width >= 861px) {
+    .etapas {
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .etapas li {
+      display: block;
+    }
+    .etapas li::before {
+      display: block;
+      height: 88px;
+      margin-bottom: 12px;
+      clip-path: polygon(
+        0 0,
+        calc(100% - 18px) 0,
+        100% 50%,
+        calc(100% - 18px) 100%,
+        0 100%,
+        18px 50%
+      );
+    }
+    .etapas li:first-child::before {
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%);
+    }
+    .etapas .nome,
+    .etapas .estado {
+      display: block;
+    }
+    .etapas .estado {
+      margin-top: 4px;
+    }
+
+    .percurso {
+      position: static;
+      width: 20%;
+      height: auto;
+      transform: translateX(calc(var(--etapa) * 100%));
+    }
+    .percurso .moto {
+      width: 84px;
+      margin: 0 0 4px -4px;
+    }
+    .passos {
+      grid-template-columns: repeat(5, 1fr);
+    }
+    .passos button {
+      min-height: 96px;
+      padding: 40px 10px 8px 0;
+      font-size: var(--text-corpo);
+    }
+    .passos button::before {
+      right: 0;
+      left: 0;
+      width: auto;
+      height: 4px;
+    }
+    .passos button::after {
+      top: 2px;
+    }
+  }
+}
