@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async rewrites() {
+    return { beforeFiles: [{ source: "/", destination: "/pt" }] };
+  },
+  async redirects() {
+    return [{ source: "/pt", destination: "/", permanent: true }];
+  },
 };
 
 export default nextConfig;
