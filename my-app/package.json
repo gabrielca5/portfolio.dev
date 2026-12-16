@@ -2,8 +2,13 @@
   "name": "my-app",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
+    "predev": "node scripts/copy-resumes.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/copy-resumes.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint"
