@@ -29,6 +29,8 @@
   --spacing-margem: clamp(16px, 3.2vw, 48px);
   --spacing-vao: clamp(88px, 13vw, 184px);
   --spacing-corte: clamp(28px, 5vw, 72px);
+
+  --breakpoint-largo: 1001px;
 }
 
 @theme inline {
