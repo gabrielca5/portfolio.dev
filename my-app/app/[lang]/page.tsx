@@ -1,12 +1,14 @@
 import { Abertura } from "@/components/Abertura";
 import { Cabecalho } from "@/components/Cabecalho";
+import { FiguraCNSaude } from "@/components/FiguraCNSaude";
 import { FiguraDelivery } from "@/components/FiguraDelivery";
 import { FiguraGE } from "@/components/FiguraGE";
 import { FiguraPesquisa } from "@/components/FiguraPesquisa";
+import { FiguraSasf } from "@/components/FiguraSasf";
 import { FiguraVivo } from "@/components/FiguraVivo";
 import { OutrosTrabalhos } from "@/components/OutrosTrabalhos";
 import { Projeto } from "@/components/Projeto";
-import { Entregador } from "@/components/Robos";
+import { Entregador, Ouvinte, Saude } from "@/components/Robos";
 import { Rodape } from "@/components/Rodape";
 import { en } from "@/content/en";
 import { pt } from "@/content/pt";
@@ -33,6 +35,12 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
         <Abertura abertura={c.abertura} />
         <Projeto id="projetos" p={c.vivo}>
           <FiguraVivo figura={c.vivo.figura} />
+        </Projeto>
+        <Projeto p={c.cnsaude}>
+          <FiguraCNSaude cnsaude={c.cnsaude} robo={<Saude />} />
+        </Projeto>
+        <Projeto p={c.sasf}>
+          <FiguraSasf figura={c.sasf.figura} robo={<Ouvinte />} />
         </Projeto>
         <Projeto p={c.pesquisa}>
           <FiguraPesquisa pesquisa={c.pesquisa} />

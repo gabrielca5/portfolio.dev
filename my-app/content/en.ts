@@ -44,6 +44,62 @@ export const en: Content = {
       },
     },
   },
+  cnsaude: {
+    h2: "We turned 100 GB a month of public health data into a dashboard for Brazil's National Health Confederation.",
+    texto:
+      "CNSaúde represents hospitals, clinics and labs, and needed numbers to support its decisions. They existed, but in huge public files with no standard. As a team, we brought over 4,000 hospitals into one place. I wrote the first version of the database and much of the API.",
+    detalhe: "Insper sprint, 2025. Python, pandas, Flask, MySQL, Next.js",
+    capitulos: [
+      {
+        titulo: "Files",
+        texto:
+          "About 100 GB arrived every month, with everything mixed together: hospitals, health posts, pharmacies and private practices.",
+      },
+      {
+        titulo: "Cleanup",
+        texto:
+          "Only the hospitals stayed, and each field got a single name. That left 4 GB a month.",
+      },
+      {
+        titulo: "Dashboard",
+        texto:
+          "CNSaúde could filter by state, compare hospitals and simulate new beds and hires.",
+      },
+    ],
+    volume: { antes: "100 GB", depois: "4 GB", porMes: "a month" },
+    hospital: "Hospital",
+    descartados: ["Health post", "Pharmacy", "Practice", "Lab", "Outpatient"],
+    campos: [
+      { nomes: ["CO_UNIDADE", "CNES"], campo: "Hospital" },
+      { nomes: ["QT_EXIST", "QTD_EXISTENTE"], campo: "Beds" },
+      { nomes: ["CBO", "CO_ATIVIDADE"], campo: "Occupation" },
+    ],
+    painel: {
+      hospitais: ["Hospital A", "Hospital B"],
+      indicadores: ["Beds", "Staff", "SUS coverage"],
+    },
+  },
+  sasf: {
+    h2: "At SASF Chico Mendes, a visit without wifi becomes audio, and the audio becomes a record.",
+    texto:
+      "The social services team supports 1,013 families in Heliópolis, São Paulo, and interviews them away from the office, with no internet. I handled the backend foundation, the deployment and the family registration integration.",
+    detalhe:
+      "Insper sprint, team project, 2026. Spring Boot, FastAPI, Whisper, GPT-4o, React, AWS",
+    figura: {
+      momentos: [
+        {
+          titulo: "On the visit",
+          texto: "The team member goes to the family's home. With no wifi, they record the interview as audio.",
+        },
+        {
+          titulo: "At the office",
+          texto: "The audio is transcribed and organized to complete the record.",
+        },
+      ],
+      ficha: "Family record",
+      campos: ["Summary", "Needs", "Referrals"],
+    },
+  },
   pesquisa: {
     h2: "I research how to predict kidney risk in diabetic patients and explain each result in writing.",
     texto:
@@ -108,22 +164,6 @@ export const en: Content = {
   },
   outros: {
     h2: "Other work",
-    rotuloCliente: "Client",
-    clientes: [
-      {
-        cliente: "SASF Chico Mendes",
-        titulo: "Digital records for 1,013 families",
-        texto:
-          "Backend and CI/CD for a platform with audio transcription for social services in Heliópolis, São Paulo.",
-        detalhe: "2026. Spring Boot, FastAPI, Next.js, AWS",
-      },
-      {
-        cliente: "National Health Confederation",
-        titulo: "Data from over 4,000 hospitals",
-        texto: "Cleaning and integration of monthly data for a dashboard.",
-        detalhe: "2025. Python, MySQL, React",
-      },
-    ],
     itens: [
       {
         titulo: "Bank statement reader",

@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { type CSSProperties, type ReactNode } from "react";
 import type { Content } from "@/content/types";
-import { movimentoReduzido, useEmCena } from "./EmCena";
+import { useAvanco } from "./EmCena";
 
 const INTERVALO = 1300;
 
@@ -14,16 +14,10 @@ export function FiguraDelivery({
   etapas: Content["delivery"]["etapas"];
   entregador: ReactNode;
 }) {
-  const [ref, emCena] = useEmCena<HTMLDivElement>();
-  const [atual, setAtual] = useState(0);
-  const [manual, setManual] = useState(false);
-  const ultima = etapas.length - 1;
-
-  useEffect(() => {
-    if (!emCena || manual || atual === ultima || movimentoReduzido()) return;
-    const avanco = setTimeout(() => setAtual(atual + 1), INTERVALO);
-    return () => clearTimeout(avanco);
-  }, [emCena, manual, atual, ultima]);
+  const { ref, atual, manual, escolher } = useAvanco<HTMLDivElement>(
+    etapas.length,
+    INTERVALO,
+  );
 
   return (
     <div ref={ref}>
@@ -39,10 +33,7 @@ export function FiguraDelivery({
               <button
                 type="button"
                 aria-current={i === atual ? "step" : undefined}
-                onClick={() => {
-                  setManual(true);
-                  setAtual(i);
-                }}
+                onClick={() => escolher(i)}
               >
                 {etapa.titulo}
               </button>

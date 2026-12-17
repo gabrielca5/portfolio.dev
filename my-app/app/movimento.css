@@ -151,19 +151,76 @@
     animation: troca 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
-  /* Clientes */
-  .cliente {
-    translate: 0 40px;
-    scale: 1 0.7;
+  /* CNSaúde */
+  .historia .tipo {
+    opacity: 0;
+  }
+  .em-cena .historia[data-cena="0"] .tipo {
+    animation: despenca 0.6s calc(var(--i) * 0.09s) cubic-bezier(0.3, 1.4, 0.5, 1) forwards;
+  }
+  .em-cena .historia[data-cena="0"] .narrador {
+    animation: treme 0.09s linear 1.1s 8;
+  }
+  .em-cena .historia[data-cena="1"] .nome-bruto {
+    animation: alinha 1.1s calc(var(--i) * 0.25s + var(--j) * 0.08s) cubic-bezier(0.3, 1.3, 0.5, 1) backwards;
+  }
+  .em-cena .historia[data-cena="1"] .campo strong {
+    animation: revela 0.4s calc(var(--i) * 0.25s + 0.9s) cubic-bezier(0.7, 0, 0.2, 1) backwards;
+  }
+  .em-cena .historia[data-cena="1"] .volume {
+    animation: encolhe 0.9s cubic-bezier(0.7, 0, 0.15, 1) backwards;
+    transform-origin: left top;
+  }
+  .em-cena .historia[data-cena="2"] .par span {
+    animation: cresce 0.6s calc(var(--i) * 0.14s) cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+  }
+  .historia .barras {
+    visibility: hidden;
+  }
+  .historia[data-cena="2"] .barras {
+    visibility: visible;
+  }
+  .em-cena .historia[data-cena="2"] .barras path {
+    transform-box: fill-box;
     transform-origin: bottom;
+    animation: cresce 0.5s 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
   }
-  .em-cena .cliente {
-    translate: 0;
-    scale: 1;
-    transition:
-      translate 0.6s calc(var(--i) * 0.12s) cubic-bezier(0.2, 0.8, 0.2, 1),
-      scale 0.6s calc(var(--i) * 0.12s) cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* SASF: antes de entrar na tela, o ouvinte ainda está na sede */
+  .visita .mundo {
+    transition: transform 1.5s cubic-bezier(0.5, 0, 0.2, 1);
   }
+  .visita .andarilho {
+    transition: left 1.5s cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  div:not(.em-cena) > .visita .mundo {
+    transform: translateX(-50%);
+  }
+  div:not(.em-cena) > .visita .andarilho {
+    left: 18%;
+  }
+  div:not(.em-cena) > .visita .wifi-corte {
+    stroke-dashoffset: 60;
+  }
+  .em-cena .visita[data-momento="0"] .andarilho svg {
+    animation: anda 0.3s ease-in-out 5;
+  }
+  .em-cena .visita[data-momento="1"] .andarilho svg {
+    animation: volta 0.3s ease-in-out 5;
+  }
+  .em-cena .visita[data-momento="0"] .morador {
+    animation: atende 0.5s 1.4s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  }
+  .visita .wifi-corte {
+    transition: stroke-dashoffset 0.4s 0.9s;
+  }
+  .visita .linha {
+    transition: scale 0.45s calc(var(--i) * 0.2s + 1.5s) cubic-bezier(0.7, 0, 0.2, 1);
+  }
+  .visita[data-momento="0"] .linha {
+    transition-delay: 0s;
+  }
+
   .em-cena .ondas path {
     transform-box: fill-box;
     transform-origin: center;
@@ -175,24 +232,6 @@
   .em-cena .ondas path:nth-child(3) {
     animation-delay: 0.3s;
   }
-  .em-cena .barras path {
-    transform-box: fill-box;
-    transform-origin: bottom;
-    animation: cresce 0.5s 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
-  }
-  .em-cena .barras path:nth-child(2) {
-    animation-delay: 0.75s;
-  }
-  .em-cena .barras path:nth-child(3) {
-    animation-delay: 0.9s;
-  }
-  .cliente strong {
-    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  article:hover .cliente strong {
-    transform: translateX(10px);
-  }
-
   @keyframes encaixa-cima {
     from {
       transform: translate(-60px, -60px);
@@ -275,6 +314,54 @@
   @keyframes quica {
     to {
       transform: translateY(-3px);
+    }
+  }
+  @keyframes despenca {
+    from {
+      opacity: 1;
+      transform: translateY(-300px) rotate(calc(var(--i) * 13deg - 60deg));
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes encolhe {
+    from {
+      transform: scale(2.4);
+    }
+  }
+  @keyframes revela {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+  @keyframes anda {
+    50% {
+      transform: translateY(-9px) rotate(3deg);
+    }
+  }
+  @keyframes volta {
+    50% {
+      transform: translateY(-9px) rotate(-3deg);
+    }
+  }
+  @keyframes atende {
+    from {
+      transform: translateY(40px);
+    }
+  }
+  @keyframes alinha {
+    from {
+      opacity: 0;
+      transform: translate(calc(var(--j) * -14px - 24px), 10px) rotate(calc(var(--j) * 9deg - 11deg));
+    }
+    35% {
+      opacity: 1;
+      transform: translate(calc(var(--j) * -8px - 12px), 4px) rotate(calc(var(--j) * -8deg + 9deg));
+    }
+    to {
+      opacity: 1;
+      transform: none;
     }
   }
   @keyframes som {

@@ -44,6 +44,62 @@ export const pt: Content = {
       },
     },
   },
+  cnsaude: {
+    h2: "Transformamos 100 GB por mês de dados do SUS em um painel para a Confederação Nacional de Saúde.",
+    texto:
+      "A CNSaúde representa hospitais, clínicas e laboratórios, e precisava de números para embasar decisões. Eles existiam, mas em arquivos públicos enormes e sem padrão. Em equipe, reunimos mais de 4.000 hospitais em um só lugar. Escrevi a primeira versão da base e boa parte da API.",
+    detalhe: "Sprint do Insper, 2025. Python, pandas, Flask, MySQL, Next.js",
+    capitulos: [
+      {
+        titulo: "Arquivos",
+        texto:
+          "Todo mês chegavam cerca de 100 GB, com tudo misturado: hospital, posto, farmácia e consultório.",
+      },
+      {
+        titulo: "Limpeza",
+        texto:
+          "Ficaram só os hospitais, e cada campo passou a ter um nome só. Sobraram 4 GB por mês.",
+      },
+      {
+        titulo: "Painel",
+        texto:
+          "A CNSaúde podia filtrar por estado, comparar hospitais e simular novos leitos e contratações.",
+      },
+    ],
+    volume: { antes: "100 GB", depois: "4 GB", porMes: "por mês" },
+    hospital: "Hospital",
+    descartados: ["Posto", "Farmácia", "Consultório", "Laboratório", "Ambulatório"],
+    campos: [
+      { nomes: ["CO_UNIDADE", "CNES"], campo: "Hospital" },
+      { nomes: ["QT_EXIST", "QTD_EXISTENTE"], campo: "Leitos" },
+      { nomes: ["CBO", "CO_ATIVIDADE"], campo: "Profissão" },
+    ],
+    painel: {
+      hospitais: ["Hospital A", "Hospital B"],
+      indicadores: ["Leitos", "Equipe", "Cobertura SUS"],
+    },
+  },
+  sasf: {
+    h2: "No SASF Chico Mendes, a visita sem wifi vira áudio, e o áudio vira ficha.",
+    texto:
+      "A equipe acompanha 1.013 famílias em Heliópolis e faz entrevistas fora da sede, sem internet. Cuidei da base do backend, do deploy e da integração do cadastro das famílias.",
+    detalhe:
+      "Sprint do Insper, em equipe, 2026. Spring Boot, FastAPI, Whisper, GPT-4o, React, AWS",
+    figura: {
+      momentos: [
+        {
+          titulo: "Na visita",
+          texto: "O colaborador vai até a casa da família. Sem wifi, grava a entrevista em áudio.",
+        },
+        {
+          titulo: "Na sede",
+          texto: "O áudio é transcrito e organizado para completar a ficha.",
+        },
+      ],
+      ficha: "Ficha da família",
+      campos: ["Resumo", "Demandas", "Encaminhamentos"],
+    },
+  },
   pesquisa: {
     h2: "Pesquiso como prever risco renal em diabéticos e explicar cada resultado em texto.",
     texto:
@@ -105,22 +161,6 @@ export const pt: Content = {
   },
   outros: {
     h2: "Outros trabalhos",
-    rotuloCliente: "Cliente",
-    clientes: [
-      {
-        cliente: "SASF Chico Mendes",
-        titulo: "Prontuário digital para 1.013 famílias",
-        texto:
-          "Backend e CI/CD de uma plataforma com transcrição de áudio para a assistência social em Heliópolis.",
-        detalhe: "2026. Spring Boot, FastAPI, Next.js, AWS",
-      },
-      {
-        cliente: "Confederação Nacional de Saúde",
-        titulo: "Dados de mais de 4.000 hospitais",
-        texto: "Tratamento e integração de microdados mensais para um dashboard.",
-        detalhe: "2025. Python, MySQL, React",
-      },
-    ],
     itens: [
       {
         titulo: "Leitor de faturas bancárias",
