@@ -52,6 +52,126 @@
     outline-offset: -3px;
   }
 
+  /* CNSaúde */
+  .bloco {
+    clip-path: polygon(0 0, calc(100% - 36px) 0, 100% 36px, 100% 100%, 0 100%);
+  }
+  .colunas {
+    width: 100%;
+    margin-bottom: 12px;
+    border-collapse: collapse;
+  }
+  .colunas th,
+  .colunas td {
+    display: block;
+    text-align: left;
+  }
+  .colunas tr {
+    display: block;
+    padding-block: 12px;
+  }
+  .colunas tbody tr + tr {
+    border-top: 1px solid #3a3c3f;
+  }
+  .colunas thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .nomes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .nome-bruto {
+    padding: 2px 8px;
+    border: 2px solid #7d8389;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+  .campo {
+    margin-top: 6px;
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-verde);
+  }
+
+  /* SASF: o ouvinte sai da visita, sem wifi, e chega à ficha, na sede */
+  .visita {
+    position: relative;
+    height: clamp(260px, 62vw, 330px);
+    overflow: hidden;
+    background: var(--color-verde);
+  }
+  .visita .wifi {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 52px;
+  }
+  .visita .wifi-corte {
+    stroke-dasharray: 60;
+  }
+  .visita .andarilho {
+    position: absolute;
+    bottom: 0;
+    left: 20px;
+    width: clamp(92px, 24%, 150px);
+  }
+  .visita .ficha {
+    position: absolute;
+    right: clamp(14px, 5%, 36px);
+    bottom: 0;
+    width: clamp(146px, 42%, 250px);
+    height: 78%;
+    padding: 16px clamp(12px, 3%, 20px);
+    background: var(--color-papel);
+    clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
+  }
+  .visita .linha {
+    display: block;
+    height: 10px;
+    margin-top: 5px;
+    background: var(--color-tinta);
+    transform-origin: left;
+  }
+  .visita .campo-ficha {
+    margin-top: clamp(10px, 2.4vw, 16px);
+    font-size: clamp(0.875rem, 1.4vw, 0.9375rem);
+    line-height: 1.2;
+  }
+  .visita[data-momento="0"] .linha {
+    scale: 0 1;
+  }
+  .visita[data-momento="1"] .wifi-corte {
+    stroke-dashoffset: 60;
+  }
+  .visita[data-momento="1"] .andarilho {
+    left: calc(58% - clamp(14px, 5%, 36px) - clamp(92px, 24%, 150px) - 4px);
+  }
+  .momentos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .momentos button {
+    min-height: 52px;
+    padding: 12px 14px;
+    border-bottom: 4px solid var(--color-linha);
+    cursor: pointer;
+    text-align: left;
+    font-size: var(--text-corpo);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-apoio);
+  }
+  .momentos button[aria-pressed="true"] {
+    border-color: var(--color-tinta);
+    color: var(--color-tinta);
+  }
+
   /* Pesquisa */
   .etapas {
     display: grid;
@@ -160,6 +280,27 @@
   }
 
   @media (width >= 861px) {
+    .colunas thead {
+      position: static;
+      display: table-header-group;
+      clip-path: none;
+      font-size: var(--text-detalhe);
+    }
+    .colunas tr {
+      display: table-row;
+    }
+    .colunas th,
+    .colunas td {
+      display: table-cell;
+      padding: 12px 16px 12px 0;
+      vertical-align: middle;
+      font-weight: 400;
+    }
+    .colunas .campo {
+      font-size: 1.5rem;
+      font-weight: 500;
+    }
+
     .etapas {
       grid-template-columns: repeat(5, 1fr);
     }

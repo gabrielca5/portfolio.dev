@@ -4,12 +4,7 @@ export type Projeto = {
   detalhe: string;
 };
 
-type Cliente = {
-  cliente: string;
-  titulo: string;
-  texto: string;
-  detalhe: string;
-};
+type Momento = { titulo: string; texto: string };
 
 export type Content = {
   lang: "pt-BR" | "en";
@@ -39,6 +34,19 @@ export type Content = {
       >;
     };
   };
+  cnsaude: Projeto & {
+    legenda: string;
+    antes: string;
+    depois: string;
+    campos: { nomes: string[]; campo: string }[];
+  };
+  sasf: Projeto & {
+    figura: {
+      momentos: [Momento, Momento];
+      ficha: string;
+      campos: string[];
+    };
+  };
   pesquisa: Projeto & {
     etapas: { texto: string; pronto: boolean }[];
     legenda: { pronto: string; andamento: string };
@@ -54,8 +62,6 @@ export type Content = {
   };
   outros: {
     h2: string;
-    rotuloCliente: string;
-    clientes: [Cliente, Cliente];
     itens: { titulo: string; texto: string; detalhe: string }[];
   };
   rodape: {

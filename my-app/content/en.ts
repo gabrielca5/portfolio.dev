@@ -44,6 +44,42 @@ export const en: Content = {
       },
     },
   },
+  cnsaude: {
+    h2: "For Brazil's National Health Confederation, I organized data from over 4,000 hospitals.",
+    texto:
+      "The same field changed names from one public health file to the next. I wrote the first version of the database, which standardizes them and combines three government sources, and much of the dashboard's API.",
+    detalhe: "Insper sprint, team project, 2025. Python, pandas, Flask, MySQL",
+    legenda: "Column names in the public health files and the single field in the database",
+    antes: "In the files",
+    depois: "In the database",
+    campos: [
+      { nomes: ["CO_UNIDADE", "CNES", "CO_CNES"], campo: "Hospital" },
+      { nomes: ["QT_EXIST", "QTD_EXISTENTE"], campo: "Beds" },
+      { nomes: ["CO_CBO", "CBO", "CO_ATIVIDADE"], campo: "Occupation" },
+      { nomes: ["NU_LATITUDE", "LATITUDE"], campo: "Latitude" },
+    ],
+  },
+  sasf: {
+    h2: "At SASF Chico Mendes, a visit without wifi becomes audio, and the audio becomes a record.",
+    texto:
+      "The social services team supports 1,013 families in Heliópolis, São Paulo, and interviews them away from the office, with no internet. I handled the backend foundation, the deployment and the family registration integration.",
+    detalhe:
+      "Insper sprint, team project, 2026. Spring Boot, FastAPI, Whisper, GPT-4o, React, AWS",
+    figura: {
+      momentos: [
+        {
+          titulo: "On the visit",
+          texto: "With no wifi, the team member records the interview as audio.",
+        },
+        {
+          titulo: "At the office",
+          texto: "The audio is transcribed and organized to complete the record.",
+        },
+      ],
+      ficha: "Family record",
+      campos: ["Summary", "Needs", "Referrals"],
+    },
+  },
   pesquisa: {
     h2: "I research how to predict kidney risk in diabetic patients and explain each result in writing.",
     texto:
@@ -108,22 +144,6 @@ export const en: Content = {
   },
   outros: {
     h2: "Other work",
-    rotuloCliente: "Client",
-    clientes: [
-      {
-        cliente: "SASF Chico Mendes",
-        titulo: "Digital records for 1,013 families",
-        texto:
-          "Backend and CI/CD for a platform with audio transcription for social services in Heliópolis, São Paulo.",
-        detalhe: "2026. Spring Boot, FastAPI, Next.js, AWS",
-      },
-      {
-        cliente: "National Health Confederation",
-        titulo: "Data from over 4,000 hospitals",
-        texto: "Cleaning and integration of monthly data for a dashboard.",
-        detalhe: "2025. Python, MySQL, React",
-      },
-    ],
     itens: [
       {
         titulo: "Bank statement reader",
