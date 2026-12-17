@@ -10,8 +10,12 @@ export function FiguraCNSaude({ cnsaude }: { cnsaude: Content["cnsaude"] }) {
         <caption className="sr-only">{cnsaude.legenda}</caption>
         <thead>
           <tr>
-            <th scope="col">{cnsaude.antes}</th>
-            <th scope="col">{cnsaude.depois}</th>
+            <th scope="col">
+              <strong>{cnsaude.antes.valor}</strong> {cnsaude.antes.texto}
+            </th>
+            <th scope="col" className="chegada">
+              <strong>{cnsaude.depois.valor}</strong> {cnsaude.depois.texto}
+            </th>
           </tr>
         </thead>
         <tbody>

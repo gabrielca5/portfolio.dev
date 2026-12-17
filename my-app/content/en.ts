@@ -45,13 +45,13 @@ export const en: Content = {
     },
   },
   cnsaude: {
-    h2: "For Brazil's National Health Confederation, I organized data from over 4,000 hospitals.",
+    h2: "For Brazil's National Health Confederation, we cut 100 GB of public health data to 4 GB.",
     texto:
-      "The same field changed names from one public health file to the next. I wrote the first version of the database, which standardizes them and combines three government sources, and much of the dashboard's API.",
+      "It is monthly data from over 4,000 hospitals, and the same field changed names between files. I wrote the first version of the database, which filters the hospitals, standardizes the fields and combines three government sources. I also built much of the dashboard's API.",
     detalhe: "Insper sprint, team project, 2025. Python, pandas, Flask, MySQL",
     legenda: "Column names in the public health files and the single field in the database",
-    antes: "In the files",
-    depois: "In the database",
+    antes: { valor: "100 GB", texto: "in the files" },
+    depois: { valor: "4 GB", texto: "in the database" },
     campos: [
       { nomes: ["CO_UNIDADE", "CNES", "CO_CNES"], campo: "Hospital" },
       { nomes: ["QT_EXIST", "QTD_EXISTENTE"], campo: "Beds" },

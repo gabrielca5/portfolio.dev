@@ -156,6 +156,7 @@
     opacity: 0;
     transform: translate(calc(var(--j) * -14px - 24px), 10px) rotate(calc(var(--j) * 9deg - 11deg));
   }
+  .colunas .chegada,
   .colunas .campo {
     clip-path: inset(0 100% 0 0);
   }
@@ -165,6 +166,11 @@
   .em-cena .colunas .campo {
     clip-path: inset(0);
     transition: clip-path 0.4s calc(var(--i) * 0.28s + 1s) cubic-bezier(0.7, 0, 0.2, 1);
+  }
+
+  .em-cena .colunas .chegada {
+    clip-path: inset(0);
+    transition: clip-path 0.6s 2.5s cubic-bezier(0.7, 0, 0.2, 1);
   }
 
   /* SASF */

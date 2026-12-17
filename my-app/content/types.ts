@@ -36,8 +36,8 @@ export type Content = {
   };
   cnsaude: Projeto & {
     legenda: string;
-    antes: string;
-    depois: string;
+    antes: { valor: string; texto: string };
+    depois: { valor: string; texto: string };
     campos: { nomes: string[]; campo: string }[];
   };
   sasf: Projeto & {
