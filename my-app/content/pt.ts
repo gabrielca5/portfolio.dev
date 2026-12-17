@@ -45,13 +45,13 @@ export const pt: Content = {
     },
   },
   cnsaude: {
-    h2: "Para a Confederação Nacional de Saúde, reduzimos 100 GB de dados do SUS para 4 GB.",
+    h2: "Para a Confederação Nacional de Saúde, reduzimos os dados mensais do SUS de 100 GB para 4 GB.",
     texto:
-      "São dados mensais de mais de 4.000 hospitais, e o mesmo campo mudava de nome entre os arquivos. Escrevi a primeira versão da base, que filtra os hospitais, padroniza os campos e cruza CNES, SIOPS e IBGE. Também fiz boa parte da API do dashboard.",
+      "São mais de 4.000 hospitais, e o mesmo campo mudava de nome entre os arquivos. Escrevi a primeira versão da base, que filtra os hospitais, padroniza os campos e cruza CNES, SIOPS e IBGE. Também fiz boa parte da API do dashboard.",
     detalhe: "Sprint do Insper, em equipe, 2025. Python, pandas, Flask, MySQL",
     legenda: "Nomes de coluna nos arquivos do SUS e o campo único na base",
-    antes: { valor: "100 GB", texto: "nos arquivos" },
-    depois: { valor: "4 GB", texto: "na base" },
+    antes: { valor: "100 GB", texto: "por mês, nos arquivos" },
+    depois: { valor: "4 GB", texto: "por mês, na base" },
     campos: [
       { nomes: ["CO_UNIDADE", "CNES", "CO_CNES"], campo: "Hospital" },
       { nomes: ["QT_EXIST", "QTD_EXISTENTE"], campo: "Leitos" },
