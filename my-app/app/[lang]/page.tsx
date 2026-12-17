@@ -8,7 +8,7 @@ import { FiguraSasf } from "@/components/FiguraSasf";
 import { FiguraVivo } from "@/components/FiguraVivo";
 import { OutrosTrabalhos } from "@/components/OutrosTrabalhos";
 import { Projeto } from "@/components/Projeto";
-import { Entregador, Ouvinte } from "@/components/Robos";
+import { Entregador, Ouvinte, Saude } from "@/components/Robos";
 import { Rodape } from "@/components/Rodape";
 import { en } from "@/content/en";
 import { pt } from "@/content/pt";
@@ -37,7 +37,7 @@ export default async function Page({ params }: PageProps<"/[lang]">) {
           <FiguraVivo figura={c.vivo.figura} />
         </Projeto>
         <Projeto p={c.cnsaude}>
-          <FiguraCNSaude cnsaude={c.cnsaude} />
+          <FiguraCNSaude cnsaude={c.cnsaude} robo={<Saude />} />
         </Projeto>
         <Projeto p={c.sasf}>
           <FiguraSasf figura={c.sasf.figura} robo={<Ouvinte />} />

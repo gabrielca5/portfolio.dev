@@ -45,19 +45,39 @@ export const en: Content = {
     },
   },
   cnsaude: {
-    h2: "For Brazil's National Health Confederation, we cut monthly public health data from 100 GB to 4 GB.",
+    h2: "We turned 100 GB a month of public health data into a dashboard for Brazil's National Health Confederation.",
     texto:
-      "It covers over 4,000 hospitals, and the same field changed names between files. I wrote the first version of the database, which filters the hospitals, standardizes the fields and combines three government sources. I also built much of the dashboard's API.",
-    detalhe: "Insper sprint, team project, 2025. Python, pandas, Flask, MySQL",
-    legenda: "Column names in the public health files and the single field in the database",
-    antes: { valor: "100 GB", texto: "a month, in the files" },
-    depois: { valor: "4 GB", texto: "a month, in the database" },
-    campos: [
-      { nomes: ["CO_UNIDADE", "CNES", "CO_CNES"], campo: "Hospital" },
-      { nomes: ["QT_EXIST", "QTD_EXISTENTE"], campo: "Beds" },
-      { nomes: ["CO_CBO", "CBO", "CO_ATIVIDADE"], campo: "Occupation" },
-      { nomes: ["NU_LATITUDE", "LATITUDE"], campo: "Latitude" },
+      "CNSaúde represents hospitals, clinics and labs, and needed numbers to support its decisions. They existed, but in huge public files with no standard. As a team, we brought over 4,000 hospitals into one place. I wrote the first version of the database and much of the API.",
+    detalhe: "Insper sprint, 2025. Python, pandas, Flask, MySQL, Next.js",
+    capitulos: [
+      {
+        titulo: "Files",
+        texto:
+          "About 100 GB arrived every month, with everything mixed together: hospitals, health posts, pharmacies and private practices.",
+      },
+      {
+        titulo: "Cleanup",
+        texto:
+          "Only the hospitals stayed, and each field got a single name. That left 4 GB a month.",
+      },
+      {
+        titulo: "Dashboard",
+        texto:
+          "CNSaúde could filter by state, compare hospitals and simulate new beds and hires.",
+      },
     ],
+    volume: { antes: "100 GB", depois: "4 GB", porMes: "a month" },
+    hospital: "Hospital",
+    descartados: ["Health post", "Pharmacy", "Practice", "Lab", "Outpatient"],
+    campos: [
+      { nomes: ["CO_UNIDADE", "CNES"], campo: "Hospital" },
+      { nomes: ["QT_EXIST", "QTD_EXISTENTE"], campo: "Beds" },
+      { nomes: ["CBO", "CO_ATIVIDADE"], campo: "Occupation" },
+    ],
+    painel: {
+      hospitais: ["Hospital A", "Hospital B"],
+      indicadores: ["Beds", "Staff", "SUS coverage"],
+    },
   },
   sasf: {
     h2: "At SASF Chico Mendes, a visit without wifi becomes audio, and the audio becomes a record.",
@@ -69,7 +89,7 @@ export const en: Content = {
       momentos: [
         {
           titulo: "On the visit",
-          texto: "With no wifi, the team member records the interview as audio.",
+          texto: "The team member goes to the family's home. With no wifi, they record the interview as audio.",
         },
         {
           titulo: "At the office",

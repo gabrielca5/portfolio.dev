@@ -45,19 +45,39 @@ export const pt: Content = {
     },
   },
   cnsaude: {
-    h2: "Para a Confederação Nacional de Saúde, reduzimos os dados mensais do SUS de 100 GB para 4 GB.",
+    h2: "Transformamos 100 GB por mês de dados do SUS em um painel para a Confederação Nacional de Saúde.",
     texto:
-      "São mais de 4.000 hospitais, e o mesmo campo mudava de nome entre os arquivos. Escrevi a primeira versão da base, que filtra os hospitais, padroniza os campos e cruza CNES, SIOPS e IBGE. Também fiz boa parte da API do dashboard.",
-    detalhe: "Sprint do Insper, em equipe, 2025. Python, pandas, Flask, MySQL",
-    legenda: "Nomes de coluna nos arquivos do SUS e o campo único na base",
-    antes: { valor: "100 GB", texto: "por mês, nos arquivos" },
-    depois: { valor: "4 GB", texto: "por mês, na base" },
-    campos: [
-      { nomes: ["CO_UNIDADE", "CNES", "CO_CNES"], campo: "Hospital" },
-      { nomes: ["QT_EXIST", "QTD_EXISTENTE"], campo: "Leitos" },
-      { nomes: ["CO_CBO", "CBO", "CO_ATIVIDADE"], campo: "Profissão" },
-      { nomes: ["NU_LATITUDE", "LATITUDE"], campo: "Latitude" },
+      "A CNSaúde representa hospitais, clínicas e laboratórios, e precisava de números para embasar decisões. Eles existiam, mas em arquivos públicos enormes e sem padrão. Em equipe, reunimos mais de 4.000 hospitais em um só lugar. Escrevi a primeira versão da base e boa parte da API.",
+    detalhe: "Sprint do Insper, 2025. Python, pandas, Flask, MySQL, Next.js",
+    capitulos: [
+      {
+        titulo: "Arquivos",
+        texto:
+          "Todo mês chegavam cerca de 100 GB, com tudo misturado: hospital, posto, farmácia e consultório.",
+      },
+      {
+        titulo: "Limpeza",
+        texto:
+          "Ficaram só os hospitais, e cada campo passou a ter um nome só. Sobraram 4 GB por mês.",
+      },
+      {
+        titulo: "Painel",
+        texto:
+          "A CNSaúde podia filtrar por estado, comparar hospitais e simular novos leitos e contratações.",
+      },
     ],
+    volume: { antes: "100 GB", depois: "4 GB", porMes: "por mês" },
+    hospital: "Hospital",
+    descartados: ["Posto", "Farmácia", "Consultório", "Laboratório", "Ambulatório"],
+    campos: [
+      { nomes: ["CO_UNIDADE", "CNES"], campo: "Hospital" },
+      { nomes: ["QT_EXIST", "QTD_EXISTENTE"], campo: "Leitos" },
+      { nomes: ["CBO", "CO_ATIVIDADE"], campo: "Profissão" },
+    ],
+    painel: {
+      hospitais: ["Hospital A", "Hospital B"],
+      indicadores: ["Leitos", "Equipe", "Cobertura SUS"],
+    },
   },
   sasf: {
     h2: "No SASF Chico Mendes, a visita sem wifi vira áudio, e o áudio vira ficha.",
@@ -69,7 +89,7 @@ export const pt: Content = {
       momentos: [
         {
           titulo: "Na visita",
-          texto: "Sem wifi, o colaborador grava a entrevista em áudio.",
+          texto: "O colaborador vai até a casa da família. Sem wifi, grava a entrevista em áudio.",
         },
         {
           titulo: "Na sede",

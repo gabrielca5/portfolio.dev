@@ -35,10 +35,12 @@ export type Content = {
     };
   };
   cnsaude: Projeto & {
-    legenda: string;
-    antes: { valor: string; texto: string };
-    depois: { valor: string; texto: string };
+    capitulos: [Momento, Momento, Momento];
+    volume: { antes: string; depois: string; porMes: string };
+    hospital: string;
+    descartados: string[];
     campos: { nomes: string[]; campo: string }[];
+    painel: { hospitais: [string, string]; indicadores: string[] };
   };
   sasf: Projeto & {
     figura: {
